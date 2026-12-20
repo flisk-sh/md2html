@@ -12,7 +12,15 @@ permissions:
   contents: read
 
 jobs:
+  release-gate:
+    name: release-gate
+    uses: flisk-sh/.github/.github/workflows/release-gate.yml@main
+    permissions:
+      contents: read
+      checks: read
+
   publish:
+    needs: release-gate
     name: Publish to npm
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -30,7 +38,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - run: bun install --frozen-lockfile
+      - run: bun install --ignore-scripts --frozen-lockfile
       - run: bun x tsc --noEmit && bun x vitest run
       - name: Tag matches package.json
         if: github.ref_type == 'tag'
