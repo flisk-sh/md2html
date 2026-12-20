@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - run: bun install --frozen-lockfile
+      - run: bun install --ignore-scripts --frozen-lockfile
       - run: bun x tsc --noEmit && bun x vitest run
       - name: Tag matches package.json
         if: github.ref_type == 'tag'
