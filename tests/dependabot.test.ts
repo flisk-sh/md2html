@@ -7,9 +7,9 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 describe("Dependabot configuration", () => {
   const config = readFileSync(`${repoRoot}.github/dependabot.yml`, "utf8");
 
-  it("is version 2 and covers both npm and GitHub Actions", () => {
+  it("is version 2 and covers both bun and GitHub Actions", () => {
     expect(config).toMatch(/^version:\s*2\s*$/m);
-    expect(config).toMatch(/package-ecosystem:\s*npm\b/);
+    expect(config).toMatch(/package-ecosystem:\s*bun\b/);
     expect(config).toMatch(/package-ecosystem:\s*github-actions\b/);
   });
 
