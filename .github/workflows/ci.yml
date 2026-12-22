@@ -27,7 +27,7 @@ jobs:
         with:
           bun-version: 1.4.3
       - run: bun install --ignore-scripts --frozen-lockfile
-      - run: bun x tsc --noEmit
-      - run: bun x vitest run
+      - run: bun x --no-install tsc --noEmit
+      - run: bun x --no-install vitest run
       - name: dist matches src
-        run: bun x tsc -p tsconfig.build.json && git diff --exit-code -- dist
+        run: bun x --no-install tsc -p tsconfig.build.json && git diff --exit-code -- dist
